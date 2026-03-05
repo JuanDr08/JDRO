@@ -1,0 +1,18 @@
+{
+  "id": "88pay",
+  "title": {
+    "en": "BI Dashboard — 88Pay",
+    "es": "Dashboard BI — 88Pay"
+  },
+  "description": {
+    "en": "Modular dashboards in Next.js for payment providers. Month-over-month transactional performance, Excel reports, and key growth KPIs.",
+    "es": "Dashboards modulares en Next.js para proveedores de pago. Rendimiento transaccional mes a mes, reportes en Excel y KPIs clave de crecimiento."
+  },
+  "result": {
+    "en": "Real-time decision-making for managers and clients.",
+    "es": "Toma de decisiones en tiempo real para gerentes y clientes."
+  },
+  "tech": ["Next.js", "TypeScript", "MongoDB", "MySQL", "AWS", "Digital Ocean"],
+  "image": "/images/projects/88pay-dashboard.png",
+  "isPrivate": true
+}

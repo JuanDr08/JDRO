@@ -1,0 +1,128 @@
+---
+import { Lock, ExternalLink, ArrowRight } from 'lucide-react';
+import { useTranslations } from '@/i18n/utils';
+import { getCollection } from 'astro:content';
+import type { Lang } from '@/i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+interface ProjectItem {
+  id: string;
+  title: Record<string, string>;
+  description: Record<string, string>;
+  result: Record<string, string>;
+  tech: string[];
+  image?: string;
+  url?: string;
+  isPrivate: boolean;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const allProjects = await getCollection('projects');
+const projects = allProjects.map(entry => entry.data) as ProjectItem[];
+---
+
+<section id="projects" class="px-4 py-20 sm:px-6">
+  <div class="mx-auto max-w-6xl">
+    <!-- Section header -->
+    <div class="mb-12">
+      <h2 class="mb-3 text-3xl font-bold text-foreground sm:text-4xl">
+        {t('projects.title')}
+      </h2>
+      <p class="max-w-xl text-muted-foreground">{t('projects.subtitle')}</p>
+    </div>
+
+    <!-- Projects grid -->
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+      {
+        projects.map((project) => (
+          <article class="group relative overflow-hidden rounded-2xl border border-border bg-card transition-all hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5">
+            <!-- Project image -->
+            <div class="relative h-48 overflow-hidden bg-muted/30 sm:h-56">
+              {project.image ? (
+                <img
+                  src={project.image}
+                  alt={project.title[lang] || project.title['en']}
+                  class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  loading="lazy"
+                />
+              ) : (
+                <div class="flex h-full items-center justify-center">
+                  <div class="text-center text-muted-foreground/30">
+                    <div class="text-6xl font-bold">
+                      {(project.title[lang] || project.title['en']).charAt(0)}
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {project.isPrivate && (
+                <div class="absolute right-3 top-3 flex items-center gap-1.5 rounded-full border border-border/50 bg-background/80 px-2.5 py-1 text-xs font-medium text-muted-foreground backdrop-blur-sm">
+                  <Lock size={10} />
+                  {t('projects.private')}
+                </div>
+              )}
+            </div>
+
+            <!-- Project info -->
+            <div class="p-6">
+              <!-- Tech tags -->
+              <div class="mb-3 flex flex-wrap gap-1.5">
+                {project.tech.slice(0, 4).map((tech: string) => (
+                  <span class="rounded-md border border-border bg-muted/50 px-2 py-0.5 text-xs text-muted-foreground">
+                    {tech}
+                  </span>
+                ))}
+                {project.tech.length > 4 && (
+                  <span class="rounded-md border border-border bg-muted/50 px-2 py-0.5 text-xs text-muted-foreground">
+                    +{project.tech.length - 4}
+                  </span>
+                )}
+              </div>
+
+              <h3 class="mb-2 font-bold text-foreground">
+                {project.title[lang] || project.title['en']}
+              </h3>
+              <p class="mb-4 text-sm text-muted-foreground">
+                {project.description[lang] || project.description['en']}
+              </p>
+
+              <!-- Result highlight -->
+              <div class="mb-4 rounded-lg border border-secondary/20 bg-secondary/5 px-3 py-2 text-xs text-secondary">
+                ✓ {project.result[lang] || project.result['en']}
+              </div>
+
+              {!project.isPrivate && project.url && (
+                <a
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-sm font-medium text-primary transition-colors hover:text-primary/80"
+                >
+                  {t('projects.view')}
+                  <ExternalLink size={14} />
+                </a>
+              )}
+            </div>
+          </article>
+        ))
+      }
+
+      <!-- WIP placeholder card -->
+      <div
+        class="col-span-1 flex flex-col items-center justify-center rounded-2xl border border-dashed border-border/50 bg-card/30 p-8 text-center md:col-span-2"
+      >
+        <div
+          class="mb-3 flex h-10 w-10 items-center justify-center rounded-full border border-border bg-muted/30"
+        >
+          <ArrowRight size={18} class="text-muted-foreground" />
+        </div>
+        <p class="text-sm text-muted-foreground">{t('projects.wip')}</p>
+      </div>
+    </div>
+  </div>
+</section>

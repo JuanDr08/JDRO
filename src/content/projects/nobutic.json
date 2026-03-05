@@ -1,0 +1,18 @@
+{
+  "id": "nobutic",
+  "title": {
+    "en": "Electronic Invoicing System — Nobutic",
+    "es": "Sistema de Facturación Electrónica — Nobutic"
+  },
+  "description": {
+    "en": "Led the migration and re-engineering of an electronic invoicing system (DIAN), eliminating external vendor dependency that drained company revenue.",
+    "es": "Lideré la migración y reingeniería de un sistema de facturación electrónica (DIAN), eliminando la dependencia de proveedores externos que drenaban los ingresos de la empresa."
+  },
+  "result": {
+    "en": "Operational costs reduced + full code sovereignty. Support time went from weeks to hours.",
+    "es": "Costos operativos reducidos + soberanía total del código. El tiempo de soporte pasó de semanas a horas."
+  },
+  "tech": ["NestJS", "Angular", "Docker", "Nginx", "TypeScript", "BullMQ", "Redis"],
+  "image": "/images/projects/nobutic-dashboard.png",
+  "isPrivate": true
+}

@@ -1,0 +1,58 @@
+---
+import { Github, Linkedin, Mail } from 'lucide-react';
+import { useTranslations } from '@/i18n/utils';
+import { socialLinks } from '@/data/navigation';
+import type { Lang } from '@/i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<footer class="border-t border-border/50 bg-background">
+  <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    <div class="flex flex-col items-center justify-between gap-4 sm:flex-row">
+      <div class="flex items-center gap-2">
+        <div
+          class="flex h-6 w-6 items-center justify-center rounded bg-primary text-xs font-bold text-primary-foreground"
+        >
+          JD
+        </div>
+        <span class="text-sm text-muted-foreground">
+          © 2025 Juan David. {t('footer.rights')}
+        </span>
+      </div>
+
+      <div class="flex items-center gap-1">
+        <a
+          href={socialLinks.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-md p-2 text-muted-foreground transition-colors hover:text-foreground"
+          aria-label="GitHub"
+        >
+          <Github size={16} />
+        </a>
+        <a
+          href={socialLinks.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-md p-2 text-muted-foreground transition-colors hover:text-foreground"
+          aria-label="LinkedIn"
+        >
+          <Linkedin size={16} />
+        </a>
+        <a
+          href={`mailto:${socialLinks.email}`}
+          class="rounded-md p-2 text-muted-foreground transition-colors hover:text-foreground"
+          aria-label="Email"
+        >
+          <Mail size={16} />
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>

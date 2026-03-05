@@ -1,0 +1,90 @@
+---
+import { Github, Linkedin } from 'lucide-react';
+import LangToggle from '@/react/LangToggle';
+import MobileMenu from '@/react/MobileMenu';
+import { useTranslations } from '@/i18n/utils';
+import { navLinks, socialLinks } from '@/data/navigation';
+import type { Lang } from '@/i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const translatedLinks = navLinks.map((link) => ({
+  label: t(link.key),
+  href: link.href,
+}));
+---
+
+<header
+  class="fixed top-0 z-50 w-full border-b border-border/50 bg-background/80 backdrop-blur-md"
+  id="navbar"
+>
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
+    <!-- Logo -->
+    <a
+      href={lang === 'en' ? '/' : '/es'}
+      class="flex items-center gap-2 font-bold text-foreground"
+    >
+      <div
+        class="flex h-8 w-8 items-center justify-center rounded-md bg-primary text-sm font-bold text-primary-foreground"
+      >
+        JD
+      </div>
+      <span class="hidden sm:inline text-sm font-semibold text-muted-foreground">Juan David</span>
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav class="hidden items-center gap-6 md:flex">
+      {
+        translatedLinks.map((link) => (
+          <a
+            href={link.href}
+            class="text-sm text-muted-foreground transition-colors hover:text-foreground"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <!-- Right side actions -->
+    <div class="flex items-center gap-2">
+      <!-- Social icons -->
+      <a
+        href={socialLinks.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hidden items-center p-2 text-muted-foreground transition-colors hover:text-foreground sm:flex"
+        aria-label="GitHub"
+      >
+        <Github size={18} />
+      </a>
+      <a
+        href={socialLinks.linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hidden items-center p-2 text-muted-foreground transition-colors hover:text-foreground sm:flex"
+        aria-label="LinkedIn"
+      >
+        <Linkedin size={18} />
+      </a>
+
+      <!-- Language toggle -->
+      <LangToggle
+        currentLang={lang}
+        currentPath={Astro.url.pathname}
+        client:load
+      />
+
+      <!-- Mobile menu -->
+      <MobileMenu links={translatedLinks} client:load />
+    </div>
+  </div>
+</header>
+
+<!-- Spacer so content doesn't hide behind fixed navbar -->
+<div class="h-[65px]"></div>

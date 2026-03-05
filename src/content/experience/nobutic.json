@@ -1,0 +1,35 @@
+{
+  "id": "nobutic",
+  "role": {
+    "en": "Lead Developer",
+    "es": "Lead Developer"
+  },
+  "company": "Nobutic",
+  "period": {
+    "en": "Apr 2024 – Present",
+    "es": "Abr 2024 – Presente"
+  },
+  "description": {
+    "en": "Business management and electronic invoicing company.",
+    "es": "Empresa de gestión empresarial y facturación electrónica."
+  },
+  "highlights": [
+    {
+      "en": "Led migration and re-engineering of DIAN electronic invoicing system, eliminating external vendor dependency",
+      "es": "Lideré la migración y reingeniería del sistema de facturación electrónica DIAN, eliminando dependencia de proveedores externos"
+    },
+    {
+      "en": "Designed modular architecture with NestJS + Angular, CI/CD with Docker and Nginx",
+      "es": "Diseñé arquitectura modular con NestJS + Angular, CI/CD con Docker y Nginx"
+    },
+    {
+      "en": "Implemented queue architectures (BullMQ) and Redis for session management and task handling",
+      "es": "Implementé arquitecturas de colas (BullMQ) y Redis para manejo de sesiones y tareas"
+    },
+    {
+      "en": "Developed real-time dashboards with charts and statistics for data-driven management decisions",
+      "es": "Desarrollé paneles de control con gráficas y estadísticas en tiempo real para decisiones basadas en datos"
+    }
+  ],
+  "tech": ["NestJS", "Angular", "TypeScript", "Docker", "Nginx", "Redis", "BullMQ"]
+}

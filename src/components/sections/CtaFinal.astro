@@ -1,0 +1,70 @@
+---
+import { Mail, Linkedin } from 'lucide-react';
+import { useTranslations } from '@/i18n/utils';
+import { socialLinks } from '@/data/navigation';
+import type { Lang } from '@/i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section id="contact" class="relative overflow-hidden px-4 py-24 sm:px-6">
+  <!-- Background glow -->
+  <div
+    class="pointer-events-none absolute inset-0 flex items-center justify-center"
+    aria-hidden="true"
+  >
+    <div
+      class="h-96 w-96 rounded-full bg-primary/10 blur-3xl"
+    ></div>
+  </div>
+
+  <div class="relative z-10 mx-auto max-w-3xl text-center">
+    <!-- Decorative line -->
+    <div class="mb-8 flex items-center justify-center gap-4">
+      <div class="h-px flex-1 bg-gradient-to-r from-transparent to-border"></div>
+      <div class="h-2 w-2 rounded-full bg-primary"></div>
+      <div class="h-px flex-1 bg-gradient-to-l from-transparent to-border"></div>
+    </div>
+
+    <h2
+      class="mb-4 text-3xl font-bold leading-tight text-foreground sm:text-4xl md:text-5xl"
+    >
+      {t('cta.title')}
+    </h2>
+
+    <p class="mb-10 text-lg text-muted-foreground">
+      {t('cta.subtitle')}
+    </p>
+
+    <!-- CTA Buttons -->
+    <div class="flex flex-col items-center justify-center gap-4 sm:flex-row">
+      <a
+        href={`mailto:${socialLinks.email}`}
+        class="inline-flex items-center gap-2 rounded-lg bg-primary px-8 py-3.5 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/25 transition-all hover:bg-primary/90 hover:shadow-primary/40"
+      >
+        <Mail size={16} />
+        {t('cta.email')}
+      </a>
+
+      <a
+        href={socialLinks.linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-8 py-3.5 text-sm font-semibold text-foreground transition-colors hover:border-primary/50 hover:bg-card/80"
+      >
+        <Linkedin size={16} />
+        {t('cta.linkedin')}
+      </a>
+    </div>
+
+    <!-- Email display -->
+    <p class="mt-6 text-sm text-muted-foreground">
+      <span class="font-mono">{socialLinks.email}</span>
+    </p>
+  </div>
+</section>

@@ -1,0 +1,107 @@
+---
+import { MapPin, Code2, Zap } from 'lucide-react';
+import { useTranslations } from '@/i18n/utils';
+import { techTags } from '@/data/tech-stack';
+import type { Lang } from '@/i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section id="about" class="relative px-4 py-20 sm:px-6">
+  <div class="mx-auto max-w-6xl">
+    <!-- Section header -->
+    <div class="mb-12 text-center">
+      <h2 class="text-3xl font-bold text-foreground sm:text-4xl">{t('about.title')}</h2>
+    </div>
+
+    <!-- Bento Grid -->
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-3 lg:grid-cols-4">
+
+      <!-- Card 1: Main card — collaboration -->
+      <div
+        class="relative col-span-1 overflow-hidden rounded-2xl border border-border bg-card p-6 md:col-span-2"
+        style="background-image: url('/images/decorations/fondo-cards.png'); background-size: cover; background-position: center;"
+      >
+        <div class="relative z-10">
+          <!-- Avatar -->
+          <div class="mb-4 h-16 w-16 overflow-hidden rounded-full border-2 border-primary/30">
+            <img
+              src="/images/avatar.png"
+              alt="Juan David"
+              class="h-full w-full object-cover"
+            />
+          </div>
+          <h3 class="mb-2 text-xl font-bold text-foreground">
+            {t('about.collaboration')}
+          </h3>
+          <p class="text-sm text-muted-foreground">
+            {t('about.collaboration.desc')}
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 2: Timezone / location -->
+      <div class="col-span-1 rounded-2xl border border-border bg-card p-6">
+        <MapPin class="mb-4 text-primary" size={24} />
+        <h3 class="mb-2 font-semibold text-foreground">{t('about.timezone')}</h3>
+        <p class="text-sm text-muted-foreground">{t('about.timezone.desc')}</p>
+        <!-- Simple map grid decoration -->
+        <div
+          class="mt-4 h-24 w-full rounded-lg bg-muted/40 overflow-hidden flex items-center justify-center"
+        >
+          <div class="grid grid-cols-8 gap-0.5 opacity-20">
+            {
+              Array.from({ length: 32 }).map((_, i) => (
+                <div
+                  class={`h-3 w-3 rounded-sm ${i % 5 === 0 ? 'bg-primary' : 'bg-muted-foreground'}`}
+                />
+              ))
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Currently building AI -->
+      <div class="col-span-1 rounded-2xl border border-border bg-card p-6">
+        <Zap class="mb-4 text-secondary" size={24} />
+        <h3 class="mb-2 font-semibold text-foreground">{t('about.current')}</h3>
+        <p class="text-sm text-muted-foreground">{t('about.current.desc')}</p>
+      </div>
+
+      <!-- Card 4: Tech Stack tags — spans wider -->
+      <div class="col-span-1 rounded-2xl border border-border bg-card p-6 md:col-span-2 lg:col-span-2">
+        <Code2 class="mb-4 text-primary" size={24} />
+        <h3 class="mb-4 font-semibold text-foreground">{t('about.techstack')}</h3>
+        <div class="flex flex-wrap gap-2">
+          {
+            techTags.map((tag) => (
+              <span class="rounded-md border border-border bg-muted/50 px-2.5 py-1 text-xs font-medium text-muted-foreground">
+                {tag}
+              </span>
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- Card 5: Code decoration -->
+      <div
+        class="col-span-1 overflow-hidden rounded-2xl border border-border bg-card p-6 md:col-span-2 lg:col-span-2"
+      >
+        <pre
+          class="text-xs text-muted-foreground overflow-hidden select-none leading-relaxed"
+          aria-hidden="true"
+        ><code><span class="text-primary">const</span> <span class="text-foreground">architect</span> = <span class="text-secondary">&#123;</span>
+  <span class="text-muted-foreground">focus:</span> <span class="text-green-400">'scalability'</span>,
+  <span class="text-muted-foreground">approach:</span> <span class="text-green-400">'modular'</span>,
+  <span class="text-muted-foreground">impact:</span> <span class="text-green-400">'real business value'</span>,
+  <span class="text-muted-foreground">ai:</span> <span class="text-primary">true</span>,
+<span class="text-secondary">&#125;</span></code></pre>
+      </div>
+    </div>
+  </div>
+</section>

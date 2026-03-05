@@ -1,0 +1,55 @@
+---
+import { useTranslations } from '@/i18n/utils';
+import { techStack } from '@/data/tech-stack';
+import type { Lang } from '@/i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+// Duplicate for seamless loop
+const duplicated = [...techStack, ...techStack];
+---
+
+<section class="overflow-hidden border-y border-border/50 bg-card/30 py-12">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <p class="mb-8 text-center text-sm font-medium uppercase tracking-widest text-muted-foreground">
+      {t('tech.title')}
+    </p>
+  </div>
+
+  <!-- Marquee container -->
+  <div class="relative">
+    <!-- Fade edges -->
+    <div
+      class="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-background to-transparent"
+    ></div>
+    <div
+      class="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-background to-transparent"
+    ></div>
+
+    <div class="flex gap-8 overflow-hidden">
+      <div class="flex animate-marquee shrink-0 items-center gap-8">
+        {
+          duplicated.map((tech, i) => (
+            <div class="flex shrink-0 items-center gap-3 rounded-lg border border-border bg-card px-5 py-3">
+              <img
+                src={tech.logo}
+                alt={tech.name}
+                class="h-6 w-6 object-contain"
+                loading="lazy"
+                onerror="this.style.display='none'"
+              />
+              <span class="whitespace-nowrap text-sm font-medium text-muted-foreground">
+                {tech.name}
+              </span>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

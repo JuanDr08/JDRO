@@ -1,0 +1,23 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Hero from '@/components/sections/Hero.astro';
+import About from '@/components/sections/About.astro';
+import Projects from '@/components/sections/Projects.astro';
+import TechLogos from '@/components/sections/TechLogos.astro';
+import Experience from '@/components/sections/Experience.astro';
+import CtaFinal from '@/components/sections/CtaFinal.astro';
+
+const lang = 'en';
+---
+
+<BaseLayout
+  title="Juan David — Fullstack Developer & Solution Architect"
+  description="Building scalable, autonomous systems that free companies from vendor lock-in. +2 years of impact in Fintech and Electronic Invoicing."
+>
+  <Hero lang={lang} />
+  <About lang={lang} />
+  <TechLogos lang={lang} />
+  <Projects lang={lang} />
+  <Experience lang={lang} />
+  <CtaFinal lang={lang} />
+</BaseLayout>

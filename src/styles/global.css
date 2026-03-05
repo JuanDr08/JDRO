@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: oklch(0.09 0.02 264);
+  --color-foreground: oklch(0.97 0.005 264);
+  --color-card: oklch(0.12 0.025 264);
+  --color-card-foreground: oklch(0.97 0.005 264);
+  --color-primary: oklch(0.56 0.22 293);
+  --color-primary-foreground: oklch(0.97 0.005 264);
+  --color-secondary: oklch(0.82 0.17 89);
+  --color-secondary-foreground: oklch(0.09 0.02 264);
+  --color-muted: oklch(0.16 0.02 264);
+  --color-muted-foreground: oklch(0.62 0.02 264);
+  --color-accent: oklch(0.16 0.02 264);
+  --color-accent-foreground: oklch(0.97 0.005 264);
+  --color-border: oklch(0.22 0.02 264);
+  --color-input: oklch(0.22 0.02 264);
+  --color-ring: oklch(0.56 0.22 293);
+  --color-green-400: oklch(0.74 0.18 145);
+  --radius: 0.625rem;
+
+  --animate-marquee: marquee 25s linear infinite;
+  --animate-bounce: bounce 1s infinite;
+  --animate-ping: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(-25%);
+    animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+  }
+  50% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  }
+}
+
+@keyframes ping {
+  75%, 100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}

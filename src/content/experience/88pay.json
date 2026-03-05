@@ -1,0 +1,31 @@
+{
+  "id": "88pay",
+  "role": {
+    "en": "Fullstack Developer",
+    "es": "Desarrollador Fullstack"
+  },
+  "company": "88Pay",
+  "period": {
+    "en": "Jan 2026",
+    "es": "Ene 2026"
+  },
+  "description": {
+    "en": "Payment processing and financial technology company.",
+    "es": "Empresa de procesamiento de pagos y tecnología financiera."
+  },
+  "highlights": [
+    {
+      "en": "Led payment provider integrations, ensuring secure and traceable transactions",
+      "es": "Lideré la integración con proveedores de pago, garantizando transacciones seguras y trazables"
+    },
+    {
+      "en": "Developed modular BI dashboards in Next.js for month-over-month transactional analysis and Excel reports",
+      "es": "Desarrollé dashboards modulares de BI en Next.js para análisis transaccional mes a mes y reportes en Excel"
+    },
+    {
+      "en": "Deployed hybrid infrastructure on Digital Ocean and AWS (EC2/Amplify) with MongoDB and MySQL",
+      "es": "Desplegué infraestructura híbrida en Digital Ocean y AWS (EC2/Amplify) con MongoDB y MySQL"
+    }
+  ],
+  "tech": ["Next.js", "TypeScript", "MongoDB", "MySQL", "AWS", "Digital Ocean"]
+}

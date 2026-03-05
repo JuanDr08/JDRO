@@ -1,0 +1,92 @@
+---
+import { ArrowRight, Linkedin } from 'lucide-react';
+import { useTranslations } from '@/i18n/utils';
+import { socialLinks } from '@/data/navigation';
+import type { Lang } from '@/i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section
+  class="relative flex min-h-[calc(100vh-65px)] flex-col items-center justify-center overflow-hidden px-4 py-20 sm:px-6"
+>
+  <!-- Background glow decorations -->
+  <img
+    src="/images/decorations/brillo-izquierda.png"
+    alt=""
+    aria-hidden="true"
+    class="pointer-events-none absolute left-0 top-0 w-72 select-none opacity-60 sm:w-96"
+  />
+  <img
+    src="/images/decorations/brillo-derecha.png"
+    alt=""
+    aria-hidden="true"
+    class="pointer-events-none absolute bottom-0 right-0 w-72 select-none opacity-60 sm:w-96"
+  />
+
+  <div class="relative z-10 mx-auto max-w-4xl text-center">
+    <!-- Badge -->
+    <div class="mb-6 flex justify-center">
+      <span
+        class="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary"
+      >
+        <span class="relative flex h-2 w-2">
+          <span
+            class="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75"
+          ></span>
+          <span class="relative inline-flex h-2 w-2 rounded-full bg-primary"></span>
+        </span>
+        {t('hero.badge')}
+      </span>
+    </div>
+
+    <!-- Greeting -->
+    <p class="mb-4 text-lg font-medium text-muted-foreground">
+      {t('hero.greeting')}
+    </p>
+
+    <!-- Main title -->
+    <h1
+      class="mb-6 text-4xl font-bold leading-tight tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-7xl"
+    >
+      {t('hero.title')}
+    </h1>
+
+    <!-- Subtitle -->
+    <p class="mx-auto mb-10 max-w-2xl text-lg text-muted-foreground sm:text-xl">
+      {t('hero.subtitle')}
+    </p>
+
+    <!-- CTAs -->
+    <div class="flex flex-col items-center justify-center gap-4 sm:flex-row">
+      <a
+        href="#projects"
+        class="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-all hover:bg-primary/90 hover:gap-3"
+      >
+        {t('hero.cta.work')}
+        <ArrowRight size={16} />
+      </a>
+      <a
+        href={socialLinks.linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:border-primary/50 hover:bg-card/80"
+      >
+        <Linkedin size={16} />
+        {t('hero.cta.linkedin')}
+      </a>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+    <div class="flex flex-col items-center gap-1">
+      <div class="h-8 w-px bg-gradient-to-b from-transparent to-border"></div>
+    </div>
+  </div>
+</section>
